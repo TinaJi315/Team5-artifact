@@ -1,0 +1,37 @@
+/* Apple-style buy page: a sticky picture on the left, the choices on the right. */
+
+.wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 24px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; gap: 16px; } }
+
+.stage {
+  position: sticky; top: 80px; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden;
+  background: #000; display: grid; place-items: center;
+}
+@media (max-width: 860px) { .stage { top: 56px; z-index: 5; aspect-ratio: 16 / 9; } }
+.stage img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease; }
+.stage img[data-on="true"] { opacity: 1; }
+
+.head h1 { font-size: clamp(32px, 4vw, 44px); letter-spacing: -0.03em; margin: 0 0 6px; }
+.head p { margin: 0; }
+.from { font-size: 17px; margin-top: 10px !important; }
+
+.section { padding: 40px 0 8px; border-top: 1px solid var(--line); margin-top: 32px; scroll-margin-top: 80px; }
+.section h2 { font-size: 24px; letter-spacing: -0.02em; margin: 0; }
+.section h2 span { color: var(--mute); font-weight: 600; }
+
+/* With the global .choice (border, hover, selected, focus). */
+.option { display: flex; gap: 14px; align-items: flex-start; margin-top: 16px; padding: 18px 20px; font: inherit; }
+.option > span:nth-of-type(1) { flex: 1; min-width: 0; }
+.option b { display: block; font-size: 17px; }
+.option small { display: block; color: var(--mute); font-size: 14px; margin-top: 2px; }
+.included { margin-left: auto; color: var(--mute); font-size: 14px; white-space: nowrap; }
+
+.summary { margin-top: 40px; padding: 28px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.summary h2 { margin: 0 0 14px; font-size: 24px; letter-spacing: -0.02em; }
+.summary ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 6px; color: var(--mute); font-size: 15px; }
+.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 16px; margin-bottom: 6px; }
+.total b { font-size: 28px; letter-spacing: -0.02em; }
+.buy { width: 100%; margin-top: 18px; border: 0; border-radius: 12px; padding: 14px; font-size: 17px; font-weight: 600; background: var(--buy-blue); color: #fff; cursor: pointer; }
+.buy:hover { background: var(--buy-blue-hover); }
+.buy:disabled { background: #3a3a3e; color: var(--grey); cursor: not-allowed; }
+.todo { color: #f5a623; }

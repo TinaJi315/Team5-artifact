@@ -1,0 +1,8 @@
+.home { background: #000; }
+
+.click { color: var(--grey); font-size: 14px; margin: 0 0 14px; }
+.ctas { display: flex; gap: 22px; justify-content: center; align-items: center; }
+.buy { background: var(--buy-blue); color: #fff; border-radius: 999px; padding: 10px 26px; font-size: 17px; }
+.buy:hover { text-decoration: none; background: var(--buy-blue-hover); }
+.more { color: var(--link-blue); font-size: 17px; }
+.from { color: var(--grey); font-size: 14px; margin: 10px 0 0; }

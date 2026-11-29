@@ -1,0 +1,35 @@
+/* Diagrams on the Spark page: the airflow side view and the back panel. Always on a dark background. */
+
+.airflow, .rear { width: 100%; height: auto; display: block; overflow: visible; }
+
+.case { fill: #111113; stroke: #3a3a3e; stroke-width: 2; }
+.mesh { fill: none; stroke: #2a2a2e; stroke-width: 2; stroke-dasharray: 2 6; }
+.board { fill: #1c1c1f; stroke: #333; }
+.part { fill: #2a2a2e; stroke: #48484d; }
+.hub { fill: #3a3a3e; stroke: #5a5a60; }
+.tag { fill: #a1a1a6; font-size: 12px; text-anchor: middle; }
+.legendIn { fill: #4fb3ff; font-size: 13px; font-weight: 600; }
+.legendOut { fill: #ff7a45; font-size: 13px; font-weight: 600; }
+
+.flow path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 12; opacity: 0; }
+.airflow[data-play="true"] .flow path { opacity: 0.95; animation: flow 1.4s linear infinite; transition: opacity 0.8s ease; }
+@keyframes flow { to { stroke-dashoffset: -44; } }
+@media (prefers-reduced-motion: reduce) { .airflow[data-play="true"] .flow path { animation: none; } }
+
+.shield { fill: #1a1a1d; stroke: #3a3a3e; }
+.bracket { fill: #1a1a1d; stroke: #3a3a3e; }
+.vent { fill: #0b0b0c; }
+.audioBlock { fill: #8e8e93; opacity: 0.35; }
+.hole { fill: #0b0b0c; }
+.stripLabel { fill: #a1a1a6; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.portLabel { fill: var(--grey); font-size: 11px; text-anchor: middle; }
+
+.port .shape { fill: #0b0b0c; stroke: #8e8e93; stroke-width: 1.5; transition: fill 0.3s ease, stroke 0.3s ease; }
+.port .tongue { fill: #3a3a3e; transition: fill 0.3s ease; }
+.port[data-group="usb3"] .tongue, .port[data-group="lan"] .tongue { fill: #2f6fd1; }
+.port[data-state="on"] .shape { fill: #0f3a1c; stroke: #30d158; stroke-width: 3; }
+.port[data-state="on"] .tongue { fill: #30d158; }
+.port[data-state="off"] .shape { fill: #3a1515; stroke: #ff453a; stroke-width: 2.5; }
+.jack circle:first-child { stroke: transparent; stroke-width: 3; transition: stroke 0.3s ease; }
+.jack[data-state="on"] circle:first-child { stroke: #30d158; }
+.cross line { stroke: #ff453a; stroke-width: 3; stroke-linecap: round; }

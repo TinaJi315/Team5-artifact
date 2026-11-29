@@ -1,0 +1,16 @@
+/* Checkout address book: saved addresses as cards to pick, plus "Add new address". */
+
+.list { display: grid; gap: 10px; margin: 12px 0 16px; }
+/* With the global .choice (border, hover, selected, focus). */
+.card { position: relative; padding: 14px 16px; font: inherit; line-height: 1.45; }
+.card b { display: block; }
+.card span { display: block; color: var(--mute); font-size: 14px; }
+.tools { display: flex; gap: 14px; margin-top: 8px; font-size: 13px; }
+.tools button { all: unset; cursor: pointer; color: var(--link-blue); }
+.tools button:hover { text-decoration: underline; }
+.tools .danger { color: #ff453a; }
+.add {
+  width: 100%; font: inherit; cursor: pointer; padding: 16px; border-radius: 14px;
+  border: 2px dashed var(--line); background: transparent; color: var(--link-blue); font-weight: 600;
+}
+.add:hover { border-color: var(--grey); }

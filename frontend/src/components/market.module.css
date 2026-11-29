@@ -1,0 +1,27 @@
+/* Second-hand market on the home page: an order book in a dark blue-grey panel. */
+
+.market { background: #1b2838; color: #c6d4df; padding: 72px 16px 88px; }
+.market h2 { color: #fff; text-align: center; font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 6px; }
+.lead { text-align: center; color: #8fa3b5; margin: 0 0 28px; }
+
+.book { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 920px; margin: 0 auto; }
+@media (max-width: 720px) { .book { grid-template-columns: 1fr; } }
+
+.side { background: #16202d; border-radius: 6px; padding: 18px; display: flex; flex-direction: column; }
+.side h3 { color: #fff; margin: 0 0 4px; font-size: 18px; }
+.headline { font-size: 15px; }
+.headline b { color: #fff; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0 16px; font-variant-numeric: tabular-nums; }
+.table th { text-align: left; color: #8fa3b5; font-weight: 400; border-bottom: 1px solid #2a475e; padding: 6px; }
+.table td { padding: 6px; border-bottom: 1px solid #1f3044; }
+.empty { color: #6b8296; }
+
+.button { display: block; margin-top: auto; text-align: center; padding: 12px; border-radius: 4px; font-weight: 700; color: #fff; }
+.button:hover { text-decoration: none; filter: brightness(1.1); }
+.buy { background: linear-gradient(90deg, #5c7e10, #75b022); }
+.sell { background: linear-gradient(90deg, #2a5d8c, #3d85c6); }
+.note { font-size: 12px; color: #6b8296; margin: 8px 0 0; }
+
+.browse { text-align: center; margin: 28px 0 0; }
+.browse a { color: #66c0f4; }

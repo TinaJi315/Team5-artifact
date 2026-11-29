@@ -1,0 +1,9 @@
+backend/bin/
+backend/uploads/
+frontend/node_modules/
+frontend/.next/
+backend/seed-accounts.md
+.DS_Store
+*.log
+.env
+frontend/AGENTS.md
