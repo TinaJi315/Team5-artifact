@@ -3,9 +3,11 @@ services:
   - type: web
     name: team5-backend
     runtime: go
+    plan: free
     rootDir: backend
     buildCommand: go build -o bin/pcstore ./cmd/pcstore
     startCommand: ./bin/pcstore
+    healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
         fromDatabase:
@@ -14,7 +16,7 @@ services:
       - key: AUTO_SEED
         value: "1"
       - key: PUBLIC_URL
-        sync: false   # fill in after the frontend is deployed
+        value: https://team5-frontend.onrender.com # update in dashboard if Render adds a suffix
       - key: UPLOAD_DIR
         value: /tmp/uploads
       - key: SECURE_COOKIES
@@ -24,6 +26,7 @@ services:
   - type: web
     name: team5-frontend
     runtime: node
+    plan: free
     rootDir: frontend
     buildCommand: npm ci && npm run build
     startCommand: npm start
@@ -32,7 +35,7 @@ services:
         fromService:
           name: team5-backend
           type: web
-          property: internalAddress
+          envVarKey: RENDER_EXTERNAL_URL
 
 databases:
   # ── Managed PostgreSQL ────────────────────────────────────────────────────
