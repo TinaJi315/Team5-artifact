@@ -28,6 +28,14 @@ func env(k, def string) string {
 	return def
 }
 
+// listenAddr returns the address to listen on. Render sets $PORT; fall back to $ADDR or the local default.
+func listenAddr() string {
+	if port := os.Getenv("PORT"); port != "" {
+		return "0.0.0.0:" + port
+	}
+	return env("ADDR", "127.0.0.1:8090")
+}
+
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -64,6 +72,25 @@ func main() {
 		os.Exit(2)
 	}
 
+	// Auto-seed on first deploy: if the database is empty, run seed and log the passwords.
+	// This is safe because seed refuses to run on a non-empty database.
+	if os.Getenv("AUTO_SEED") == "1" {
+		var users int
+		if err := db.QueryRow(ctx, `SELECT count(*) FROM users`).Scan(&users); err == nil && users == 0 {
+			log.Print("AUTO_SEED: database is empty, running seed...")
+			uploadDir := env("UPLOAD_DIR", "uploads")
+			accountsFile := "/tmp/seed-accounts.md"
+			if err := server.Seed(ctx, db, accountsFile, uploadDir); err != nil {
+				log.Printf("AUTO_SEED: seed failed: %v", err)
+			} else {
+				if data, err := os.ReadFile(accountsFile); err == nil {
+					log.Printf("AUTO_SEED: demo accounts created:\n%s", string(data))
+				}
+				log.Print("AUTO_SEED: seed complete — see demo account passwords in the lines above")
+			}
+		}
+	}
+
 	// The tracker is optional and only read; this also forces read-only transactions.
 	var tracker *pgxpool.Pool
 	if url := os.Getenv("TRACKER_DATABASE_URL"); url != "" {
@@ -80,7 +107,7 @@ func main() {
 	}
 
 	cfg := server.Config{
-		Addr:          env("ADDR", "127.0.0.1:8090"),
+		Addr:          listenAddr(),
 		PublicURL:     env("PUBLIC_URL", "http://localhost:3001"),
 		UploadDir:     env("UPLOAD_DIR", "uploads"),
 		SecureCookies: os.Getenv("SECURE_COOKIES") == "1",

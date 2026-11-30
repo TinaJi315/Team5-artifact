@@ -1,6 +1,6 @@
 module pcstore
 
-go 1.27.4
+go 1.23
 
 require (
 	github.com/jackc/pgx/v5 v5.13.0
